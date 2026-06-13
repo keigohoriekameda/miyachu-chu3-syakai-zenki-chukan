@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="description" content="宮前平中学校3年生 社会 中間テスト対策アプリ">
+  <title>宮前平中3 社会 中間テスト対策</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== TOP SCREEN ===== -->
+<div id="top-screen" class="screen active">
+  <div class="top-hero">
+    <div class="top-badge">宮前平中学校 3年生 前期中間</div>
+    <h1 class="top-title"><span>社会</span> 中間テスト対策</h1>
+    <p class="top-subtitle">日本の近代化と第一次世界大戦</p>
+  </div>
+
+  <div class="top-stats">
+    <div class="stat-box">
+      <div class="num" id="total-plays">0</div>
+      <div class="label">累計プレイ</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">90</div>
+      <div class="label">総問題数</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">3</div>
+      <div class="label">ランク</div>
+    </div>
+  </div>
+
+  <div class="top-cards">
+    <!-- S Rank -->
+    <div class="rank-card s-rank" id="card-s" onclick="startRank('S')">
+      <div class="rank-card-top">
+        <div class="rank-badge">S</div>
+        <div class="rank-card-info">
+          <h3>Sランク ― 選択問題</h3>
+          <p>30〜40点を目指す・全40問</p>
+        </div>
+      </div>
+      <div class="rank-progress">
+        <div class="rank-progress-fill" id="s-fill"></div>
+      </div>
+      <div class="rank-progress-label">
+        <span id="s-best">最高 0点</span>
+        <span id="s-goal">目標: 80点以上</span>
+      </div>
+    </div>
+
+    <!-- A Rank -->
+    <div class="rank-card a-rank locked" id="card-a" onclick="startRank('A')">
+      <div class="rank-card-top">
+        <div class="rank-badge">A</div>
+        <div class="rank-card-info">
+          <h3>Aランク ― 穴埋め問題</h3>
+          <p>50〜60点を目指す・全30問</p>
+        </div>
+      </div>
+      <div class="rank-progress">
+        <div class="rank-progress-fill" id="a-fill"></div>
+      </div>
+      <div class="rank-progress-label">
+        <span id="a-best">最高 0点</span>
+        <span id="a-goal">目標: 80点以上</span>
+      </div>
+    </div>
+
+    <!-- B Rank -->
+    <div class="rank-card b-rank locked" id="card-b" onclick="startRank('B')">
+      <div class="rank-card-top">
+        <div class="rank-badge">B</div>
+        <div class="rank-card-info">
+          <h3>Bランク ― 記述問題</h3>
+          <p>70点以上を目指す・全20問</p>
+        </div>
+      </div>
+      <div class="rank-progress">
+        <div class="rank-progress-fill" id="b-fill"></div>
+      </div>
+      <div class="rank-progress-label">
+        <span id="b-best">最高 0点</span>
+        <span id="b-goal">目標: 80点以上</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ SCREEN ===== -->
+<div id="quiz-screen" class="screen">
+  <!-- Header -->
+  <div class="quiz-header">
+    <button class="btn-back" onclick="goHome()">←</button>
+    <div class="quiz-header-info">
+      <div class="quiz-rank-label" id="quiz-rank-label">Sランク</div>
+      <div class="quiz-progress-text" id="quiz-progress-text">1 / 40問</div>
+    </div>
+    <div class="quiz-score-display" id="quiz-score-display">0点</div>
+  </div>
+  <div class="quiz-progress-bar">
+    <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+  </div>
+
+  <!-- Body -->
+  <div class="quiz-body">
+    <!-- Question -->
+    <div class="question-card">
+      <div class="question-num" id="question-num">Q1</div>
+      <div class="question-text" id="question-text"></div>
+    </div>
+
+    <!-- Multiple choice -->
+    <div class="choices-grid" id="choices-area" style="display:none"></div>
+
+    <!-- Fill blank -->
+    <div class="fill-blank-area" id="fill-blank-area" style="display:none">
+      <div class="fill-blank-label">答えを入力してください</div>
+      <input
+        type="text"
+        id="fill-input"
+        class="fill-blank-input"
+        placeholder="ここに入力…"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      >
+      <button class="answer-btn" id="answer-btn" onclick="handleFillAnswer()">答え合わせ</button>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback-card" id="feedback-card"></div>
+  </div>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div id="result-screen" class="screen">
+  <div class="result-hero">
+    <div class="result-emoji" id="result-emoji">🎉</div>
+    <div class="result-rank-label" id="result-rank-label">Sランク 結果</div>
+    <div class="result-score" id="result-score">0<span>点</span></div>
+    <div class="result-message" id="result-message"></div>
+  </div>
+
+  <div class="result-stats">
+    <div class="result-stat">
+      <div class="num" id="result-correct">0</div>
+      <div class="lbl">正解</div>
+    </div>
+    <div class="result-stat">
+      <div class="num" id="result-total">0</div>
+      <div class="lbl">問題数</div>
+    </div>
+    <div class="result-stat">
+      <div class="num" id="result-wrong">0</div>
+      <div class="lbl">不正解</div>
+    </div>
+  </div>
+
+  <div class="result-unlock-msg" id="result-unlock-msg" style="display:none"></div>
+
+  <div class="result-actions">
+    <button class="btn-primary" id="btn-retry" style="background:#1E293B" onclick="retryRank()">
+      もう一度チャレンジ 🔁
+    </button>
+    <button class="btn-secondary" id="btn-review" onclick="startReview()" style="display:none">
+      復習する
+    </button>
+    <button class="btn-home" onclick="goHome()">
+      ← トップに戻る
+    </button>
+  </div>
+</div>
+
+<!-- ===== COMPLETE OVERLAY ===== -->
+<div id="complete-overlay">
+  <div class="complete-box">
+    <div class="complete-emoji">🏆</div>
+    <div class="complete-title">COMPLETE!</div>
+    <div class="complete-sub">
+      S・A・B全ランク制覇！<br>
+      テストも絶対うまくいく！💪
+    </div>
+    <button class="btn-complete-close" onclick="closeComplete()">閉じる</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
